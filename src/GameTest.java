@@ -25,4 +25,21 @@ public class GameTest {
         // Assert: The game should now detect a win.
         assertTrue(game.checkForWin(), "Player X should win with the top row.");
     }
+
+    @Test
+    public void testColumnWinCondition() {
+    TicTacToeGame game = new TicTacToeGame();
+    game.initializeBoard();
+
+    game.placeMark(0, 0);  // X
+    game.placeMark(0, 1);  // O
+    game.placeMark(1, 0);  // X
+    game.placeMark(2, 2);  // O
+
+    assertFalse(game.checkForWin());
+
+    game.placeMark(1, 1);
+
+    assertTrue(game.checkForWin(), "Player X should win with the first column.");
+    }
 }
